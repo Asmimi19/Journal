@@ -3,72 +3,75 @@ using Journal.Models;
 
 namespace Journal;
 
-public partial class DashboardPage : ContentPage
+public partial class DashboardPage : TabbedPage
 {
     private readonly JournalDatabase _database;
-    private List<JournalEntry> _entries;
+    private DateTime _selectedDate = DateTime.Today;
 
     public DashboardPage(JournalDatabase database)
     {
         InitializeComponent();
         _database = database;
+
+        DatePickerControl.Date = DateTime.Today;
+        Appearing += async (s, e) => await LoadEntriesAsync();
     }
 
-    protected override async void OnAppearing()
+    private async Task LoadEntriesAsync()
     {
-        base.OnAppearing();
-        await LoadEntries();
-    }
+        var entries = await _database.GetAllEntriesAsync();
 
-    private async Task LoadEntries()
-    {
-        _entries = await _database.GetAllEntriesAsync();
-
-        // For each entry, load tags as comma-separated string
-        foreach (var entry in _entries)
+        foreach (var entry in entries)
         {
-            var tags = await _database.GetTagsForEntryAsync(entry);
-            entry.TagList = string.Join(", ", tags.Select(t => t.Name));
+            var tagIds = await _database.GetTagIdsForEntryAsync(entry.Id);
+            var tags = await _database.GetTagsByIdsAsync(tagIds);
+            entry.TagList = tags != null && tags.Any() ? string.Join(", ", tags.Select(t => t.Name)) : "";
         }
 
-        JournalListView.ItemsSource = _entries.OrderByDescending(e => e.EntryDate).ToList();
-    }
-
-    private async void OnAddNewEntryClicked(object sender, EventArgs e)
-    {
-        await Navigation.PushAsync(new EditJournalPage(_database, null));
+        EntriesCollectionView.ItemsSource = entries.OrderByDescending(e => e.EntryDate);
     }
 
     private async void OnEditClicked(object sender, EventArgs e)
     {
-        if (sender is Button btn && btn.BindingContext is JournalEntry entry)
-        {
+        if (sender is not Button button) return;
+
+        int entryId = (int)button.CommandParameter;
+        var entry = (await _database.GetAllEntriesAsync()).FirstOrDefault(en => en.Id == entryId);
+
+        if (entry != null)
             await Navigation.PushAsync(new EditJournalPage(_database, entry));
-        }
     }
 
     private async void OnDeleteClicked(object sender, EventArgs e)
     {
-        if (sender is Button btn && btn.BindingContext is JournalEntry entry)
-        {
-            bool confirm = await DisplayAlert("Delete Entry",
-                $"Are you sure you want to delete '{entry.Title}'?",
-                "Yes", "No");
+        if (sender is not Button button) return;
 
-            if (confirm)
-            {
-                await _database.DeleteEntryAsync(entry);
-                await LoadEntries();
-            }
+        int entryId = (int)button.CommandParameter;
+        var entry = (await _database.GetAllEntriesAsync()).FirstOrDefault(en => en.Id == entryId);
+        if (entry == null) return;
+
+        bool confirm = await DisplayAlert("Delete Entry", "Are you sure you want to delete this journal?", "Yes", "No");
+        if (confirm)
+        {
+            await _database.DeleteEntryAsync(entry);
+            await LoadEntriesAsync();
         }
     }
 
-    private void OnEntrySelected(object sender, SelectionChangedEventArgs e)
+    private void OnDateSelected(object sender, DateChangedEventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is JournalEntry entry)
+        _selectedDate = e.NewDate ?? DateTime.Today;
+    }
+
+    private async void OnGoToJournalClicked(object sender, EventArgs e)
+    {
+        if (_selectedDate > DateTime.Today)
         {
-            // Navigate to edit
-            Navigation.PushAsync(new EditJournalPage(_database, entry));
+            await DisplayAlert("Future Date", "You cannot add a journal for a future date.", "OK");
+            return;
         }
+
+        var entry = await _database.GetEntryByDateAsync(_selectedDate);
+        await Navigation.PushAsync(new EditJournalPage(_database, entry));
     }
 }

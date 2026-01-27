@@ -7,7 +7,6 @@ public partial class AppShell : Shell
         InitializeComponent();
     }
 
-    // Switch light/dark theme
     private void OnThemeClicked(object sender, EventArgs e)
     {
         if (Application.Current.UserAppTheme == AppTheme.Light)

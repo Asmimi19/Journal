@@ -8,8 +8,7 @@ public class Tag
     public int Id { get; set; }
 
     [Unique]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; set; } = "";
 
-    // Category: optional
-    public string Category { get; set; } = "Custom"; // Prebuilt tags can have category like Work, Health, Travel
+    public string Category { get; set; } = "Custom";
 }

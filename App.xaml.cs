@@ -8,9 +8,7 @@ public partial class App : Application
     {
         InitializeComponent();
 
-        // Force DB initialization
-        _ = database;
-
-        MainPage = new AppShell();
+        // Launch DashboardPage inside NavigationPage
+        MainPage = new NavigationPage(new DashboardPage(database));
     }
 }
