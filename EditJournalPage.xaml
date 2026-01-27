@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Journal.EditJournalPage"
+    Title="Edit Journal Entry">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Entry x:Name="TitleEntry" Placeholder="Title" />
+
+            <Label Text="Journal Content (Markdown)" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*"
+                  HeightRequest="250">
+
+                <Editor x:Name="ContentEditor" AutoSize="TextChanges" Placeholder="Write in Markdown..." />
+                <ScrollView Grid.Column="1">
+                    <Label x:Name="MarkdownPreview" TextType="Html" Padding="10"/>
+                </ScrollView>
+            </Grid>
+
+            <!-- Mood -->
+            <Label Text="Primary Mood (Required)" FontAttributes="Bold"/>
+            <Picker x:Name="PrimaryMoodPicker" Title="Select primary mood"/>
+            <Label Text="Secondary Moods (Optional)" FontAttributes="Bold"/>
+            <Picker x:Name="SecondaryMoodPicker1" Title="Secondary mood 1"/>
+            <Picker x:Name="SecondaryMoodPicker2" Title="Secondary mood 2"/>
+
+            <!-- Tags -->
+            <Label Text="Tags (select multiple or add custom)" FontAttributes="Bold"/>
+            <VerticalStackLayout x:Name="TagsContainer" Spacing="5"/>
+            <HorizontalStackLayout Spacing="5">
+                <Entry x:Name="CustomTagEntry" Placeholder="Add custom tag"/>
+                <Button Text="Add" Clicked="OnAddCustomTagClicked"/>
+            </HorizontalStackLayout>
+
+            <Button Text="Save Entry" Clicked="OnSaveClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

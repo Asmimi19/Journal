@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Journal.MainPage"
+    Title="Today's Journal">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Title -->
+            <Label Text="Today's Journal Entry"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Title" />
+
+            <!-- Markdown Content -->
+            <Label Text="Journal Content (Markdown)"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*"
+                  HeightRequest="300">
+
+                <!-- Editor -->
+                <Editor x:Name="ContentEditor"
+                        AutoSize="TextChanges"
+                        Placeholder="Write in Markdown..." />
+
+                <!-- Preview -->
+                <ScrollView Grid.Column="1">
+                    <Label x:Name="MarkdownPreview"
+                           TextType="Html"
+                           Padding="10" />
+                </ScrollView>
+
+            </Grid>
+
+            <!-- Primary Mood -->
+            <Label Text="Primary Mood (Required)"
+                   FontAttributes="Bold" />
+            <Picker x:Name="PrimaryMoodPicker"
+                    Title="Select primary mood" />
+
+            <!-- Secondary Moods -->
+            <Label Text="Secondary Moods (Optional, up to 2)"
+                   FontAttributes="Bold" />
+            <Picker x:Name="SecondaryMoodPicker1"
+                    Title="Select secondary mood" />
+            <Picker x:Name="SecondaryMoodPicker2"
+                    Title="Select secondary mood" />
+            
+            <Label Text="Tags (select multiple or add custom)"
+                   FontAttributes="Bold" />
+
+            <!-- Prebuilt tag picker (multi-select simulated with CheckBoxes) -->
+            <VerticalStackLayout x:Name="TagsContainer" Spacing="5" />
+
+            <!-- Add custom tag -->
+            <HorizontalStackLayout Spacing="5">
+                <Entry x:Name="CustomTagEntry" Placeholder="Add custom tag" />
+                <Button Text="Add" Clicked="OnAddCustomTagClicked" />
+            </HorizontalStackLayout>
+
+
+            <!-- Save Button -->
+            <Button Text="Save Today's Entry"
+                    Clicked="OnSaveClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
