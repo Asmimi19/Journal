@@ -1,23 +1,15 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:sys="clr-namespace:System;assembly=netstandard"
-             x:Class="Journal.CalendarPage"
-             Title="Calendar">
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    x:Class="Journal.CalendarPage"
+    Title="Calendar">
 
-    <VerticalStackLayout Padding="20" Spacing="20">
-
-        <Label Text="Select a Date" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
-
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Select a Date" FontSize="24" FontAttributes="Bold"/>
         <DatePicker x:Name="DatePickerControl"
-                    MaximumDate="{x:Static sys:DateTime.Today}"
-                    MinimumDate="2000-01-01"
-                    DateSelected="OnDateSelected"
-                    BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}"
-                    TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"
-                    FontSize="18"
-                    HorizontalOptions="Center"/>
-
-        <Button Text="Go to Journal" Clicked="OnGoToJournalClicked"
-                HorizontalOptions="Center" WidthRequest="200"/>
+                    MaximumDate="{x:Static sys:DateTime.Today}"/>
+        <Button Text="Go to Journal" Clicked="OnGoToJournalClicked"/>
     </VerticalStackLayout>
 </ContentPage>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Journal.CreatePinPage"
+             Title="Create PIN"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="CenterAndExpand">
+
+			<Label Text="Set Your PIN"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+			<!-- New PIN -->
+			<Entry x:Name="NewPinEntry"
+                   Placeholder="Enter 4-digit PIN"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4"/>
+
+			<!-- Confirm New PIN -->
+			<Entry x:Name="ConfirmPinEntry"
+                   Placeholder="Confirm PIN"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4"/>
+
+			<Button Text="Create PIN"
+                    Clicked="OnCreatePinClicked"
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

@@ -86,4 +86,48 @@ public class JournalDatabase
         if (ids == null || !ids.Any()) return Task.FromResult(new List<Tag>());
         return _database.Table<Tag>().Where(t => ids.Contains(t.Id)).ToListAsync();
     }
+
+
+
+    public async Task<List<JournalEntry>> SearchEntriesAsync(
+    string searchText,
+    int? tagId = null)
+    {
+        var entries = await _database.Table<JournalEntry>().ToListAsync();
+
+        // Filter by text
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            searchText = searchText.ToLower();
+            entries = entries.Where(e =>
+                e.Title.ToLower().Contains(searchText) ||
+                e.Content.ToLower().Contains(searchText)
+            ).ToList();
+        }
+
+        // Filter by tag
+        if (tagId.HasValue)
+        {
+            var links = await _database
+                .Table<JournalEntryTag>()
+                .Where(jt => jt.TagId == tagId.Value)
+                .ToListAsync();
+
+            var entryIds = links.Select(l => l.JournalEntryId).ToHashSet();
+            entries = entries.Where(e => entryIds.Contains(e.Id)).ToList();
+        }
+
+        return entries.OrderByDescending(e => e.EntryDate).ToList();
+    }
+
+
+    public async Task DeleteAllDataAsync()
+    {
+        // Order matters because of relationships
+        await _database.DeleteAllAsync<JournalEntryTag>();
+        await _database.DeleteAllAsync<JournalEntry>();
+        await _database.DeleteAllAsync<Tag>();
+        await _database.DeleteAllAsync<UserPin>();
+    }
+
 }

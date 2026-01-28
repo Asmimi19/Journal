@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Journal.ChangePinPage"
+             Title="Change PIN"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="CenterAndExpand">
+
+			<Label Text="Change Your PIN"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+			<!-- Old PIN -->
+			<Entry x:Name="OldPinEntry"
+                   Placeholder="Old PIN"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4"/>
+
+			<!-- New PIN -->
+			<Entry x:Name="NewPinEntry"
+                   Placeholder="New PIN"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4"/>
+
+			<!-- Confirm New PIN -->
+			<Entry x:Name="ConfirmPinEntry"
+                   Placeholder="Confirm New PIN"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="4"/>
+
+			<Button Text="Update PIN"
+                    Clicked="OnChangePinClicked"
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
